@@ -40,3 +40,15 @@ if(WITH_LTTNG)
     add_dependencies(librados_impl eventtrace_tp)
   endif()
 endif()
+
+add_library(rados-static STATIC
+  librados_c.cc
+  librados_cxx.cc
+  ${ceph_common_objs}
+  $<TARGET_OBJECTS:crc32>
+  $<TARGET_OBJECTS:arch>
+  $<TARGET_OBJECTS:librados_impl>
+  $<TARGET_OBJECTS:osdc>
+  $<TARGET_OBJECTS:cls_lock_client>
+  $<TARGET_OBJECTS:json_spirit>
+)
